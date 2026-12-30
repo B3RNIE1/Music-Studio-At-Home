@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MUSIC STUDIO AT HOME | Online Music Studio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- TOP TRANSPORT BAR -->
+  <header class="transport-bar">
+    <div class="brand">
+      <span class="logo-dot"></span>
+      <h1>MSAH <span>STUDIO</span></h1>
+    </div>
+
+    <div class="transport-controls">
+      <button id="rewindBtn" class="icon-btn" title="Return to Start">&#9198;</button>
+      <button id="playBtn" class="transport-btn play" title="Play / Pause (Space)">&#9654; Play</button>
+      <button id="recordBtn" class="transport-btn record" title="Record Instrument or Mic">&#9679; Rec</button>
+      <button id="loopBtn" class="icon-btn active" title="Toggle Loop">Loop</button>
+      <button id="metronomeBtn" class="icon-btn" title="Metronome Click">Click</button>
+    </div>
+
+    <div class="transport-settings">
+      <div class="readout" id="timeDisplay">01:01:1</div>
+      <label class="control-pill">
+        BPM
+        <input type="number" id="bpmInput" value="115" min="60" max="200" />
+      </label>
+      <label class="control-pill">
+        <input type="checkbox" id="snapToggle" checked />
+        Snap
+      </label>
+      <button id="exportBtn" class="export-btn">Export .WAV</button>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <div class="workspace">
+    <!-- LEFT SIDEBAR: BEAT LOOPS -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>Beat Loops</h2>
+        <p>Click to preview, drag to timeline</p>
+      </div>
+      <div id="loopLibrary" class="loop-list"></div>
+
+      <div class="sidebar-footer">
+        <button id="addTrackBtn" class="secondary-btn">+ Add Track</button>
+        <button id="clearProjectBtn" class="danger-btn">Clear Project</button>
+      </div>
+    </aside>
+
+    <!-- CENTER: CANVA-STYLE MULTI-TRACK TIMELINE -->
+    <main class="timeline-area">
+      <div class="timeline-toolbar">
+        <div class="tool-group">
+          <button id="splitClipBtn" class="tool-btn" title="Split selected clip at playhead">Split at Playhead</button>
+          <button id="duplicateClipBtn" class="tool-btn" title="Duplicate selected clip">Duplicate</button>
+          <button id="deleteClipBtn" class="tool-btn danger" title="Delete selected clip">Delete Clip</button>
+        </div>
+        <div class="hint-text" id="statusBanner">Select a track &amp; press Rec (4-beat count-in) or drag a loop in.</div>
+      </div>
+
+      <div class="timeline-container" id="timelineContainer">
+        <div class="timeline-header-row">
+          <div class="track-header-spacer">Tracks</div>
+          <div class="ruler" id="timelineRuler"></div>
+        </div>
+
+        <div class="tracks-wrapper" id="tracksWrapper">
+          <div class="playhead" id="playhead">
+            <div class="playhead-cap"></div>
+          </div>
+          <!-- Track rows injected via app.js -->
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- BOTTOM DOCK: INSTRUMENTS & VOCAL FX -->
+  <section class="bottom-dock">
+    <div class="dock-tabs">
+      <button class="dock-tab active" data-tab="piano">Keys &amp; Synth</button>
+      <button class="dock-tab" data-tab="drums">Drum Pads</button>
+      <button class="dock-tab" data-tab="bass">Bass</button>
+      <button class="dock-tab" data-tab="vocal">Mic &amp; Vocal FX</button>
+    </div>
+
+    <!-- PIANO / SYNTH PANEL -->
+    <div class="dock-panel active" id="panel-piano">
+      <div class="panel-controls">
+        <label>Sound Preset:
+          <select id="pianoPreset">
+            <option value="grand">Classic Grand Piano</option>
+            <option value="rhodes">Electric Rhodes</option>
+            <option value="modernLead">Modern Lead Synth</option>
+            <option value="warmPad">Lush Warm Pad</option>
+            <option value="pluck">Acoustic Pluck</option>
+          </select>
+        </label>
+        <label>Octave:
+          <select id="octaveSelect">
+            <option value="3">Low (C3–B4)</option>
+            <option value="4" selected>Mid (C4–B5)</option>
+            <option value="5">High (C5–B6)</option>
+          </select>
+        </label>
+        <span class="shortcut-tip">Play with laptop keys: <strong>Z–M</strong> (Lower) &amp; <strong>Q–P</strong> (Upper)</span>
+      </div>
+      <div class="piano-container" id="pianoKeyboard"></div>
+    </div>
+
+    <!-- DRUM PADS PANEL -->
+    <div class="dock-panel" id="panel-drums">
+      <div class="panel-controls">
+        <label>Kit Style:
+          <select id="drumKitSelect">
+            <option value="modern">Modern Trap / Electronic</option>
+            <option value="classic">Classic Acoustic Studio</option>
+          </select>
+        </label>
+        <span class="shortcut-tip">Trigger pads with keys <strong>1–8</strong></span>
+      </div>
+      <div class="drum-grid" id="drumGrid"></div>
+    </div>
+
+    <!-- BASS PANEL -->
+    <div class="dock-panel" id="panel-bass">
+      <div class="panel-controls">
+        <label>Bass Type:
+          <select id="bassPreset">
+            <option value="808">Modern 808 Sub</option>
+            <option value="finger">Classic Electric Bass</option>
+            <option value="synthBass">Analog Synth Bass</option>
+          </select>
+        </label>
+        <span class="shortcut-tip">Play bass notes with keys <strong>A S D F G H J K</strong></span>
+      </div>
+      <div class="bass-keys" id="bassKeyboard"></div>
+    </div>
+
+    <!-- MIC & VOCAL FX PANEL -->
+    <div class="dock-panel" id="panel-vocal">
+      <div class="vocal-layout">
+        <div class="mic-setup">
+          <button id="armMicBtn" class="secondary-btn">Enable Microphone</button>
+          <div class="meter-wrap">
+            <span>Input Level</span>
+            <div class="meter-bar"><div class="meter-fill" id="micMeter"></div></div>
+          </div>
+          <p class="small-note" id="vocalClipInfo">Click any recorded vocal clip on the timeline to tweak its voice effects.</p>
+        </div>
+
+        <div class="vocal-fx-rack" id="vocalFxRack">
+          <div class="fx-knob">
+            <label>Pitch / Tone Shift <span id="valPitch">0 st</span></label>
+            <input type="range" id="fxPitch" min="-7" max="7" step="1" value="0" />
+          </div>
+          <div class="fx-knob">
+            <label>Warmth (Low-Mid) <span id="valWarmth">0 dB</span></label>
+            <input type="range" id="fxWarmth" min="-10" max="10" step="1" value="0" />
+          </div>
+          <div class="fx-knob">
+            <label>Clarity (Air EQ) <span id="valClarity">2 dB</span></label>
+            <input type="range" id="fxClarity" min="-6" max="12" step="1" value="2" />
+          </div>
+          <div class="fx-knob">
+            <label>Compression <span id="valComp">50%</span></label>
+            <input type="range" id="fxComp" min="0" max="100" step="5" value="50" />
+          </div>
+          <div class="fx-knob">
+            <label>Studio Reverb <span id="valReverb">20%</span></label>
+            <input type="range" id="fxReverb" min="0" max="80" step="5" value="20" />
+          </div>
+          <div class="fx-knob">
+            <label>Echo Delay <span id="valDelay">10%</span></label>
+            <input type="range" id="fxDelay" min="0" max="70" step="5" value="10" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="audio-engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
