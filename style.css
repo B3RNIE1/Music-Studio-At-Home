@@ -403,7 +403,10 @@ button:hover {
 .track-lane {
   position: relative;
   height: 100%;
-  background-image: linear-gradient(to right, #172033 1px, transparent 1px);
+  /* Subtle beat + quarter-beat subdivision lines */
+  background-image:
+    linear-gradient(to right, #23304a 1px, transparent 1px),
+    linear-gradient(to right, #131c2e 1px, transparent 1px);
 }
 
 /* CANVA-STYLE CLIPS */
@@ -411,9 +414,9 @@ button:hover {
   position: absolute;
   top: 6px;
   bottom: 6px;
-  border-radius: 8px;
-  padding: 4px 8px;
-  font-size: 0.75rem;
+  border-radius: 6px;
+  padding: 4px 5px;
+  font-size: 0.72rem;
   font-weight: 600;
   color: #fff;
   cursor: grab;
@@ -421,17 +424,32 @@ button:hover {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  box-shadow: 0 3px 10px rgba(0,0,0,0.4);
-  border: 2px solid transparent;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.45);
+  border: 1px solid rgba(255,255,255,0.2);
 }
 
-.clip.midi { background: rgba(99, 102, 241, 0.88); }
-.clip.loop { background: rgba(14, 165, 233, 0.88); }
-.clip.vocal { background: rgba(236, 72, 153, 0.88); }
+.clip.midi { background: rgba(99, 102, 241, 0.92); }
+.clip.loop { background: rgba(14, 165, 233, 0.92); }
+.clip.vocal { background: rgba(236, 72, 153, 0.92); }
+
+/* Compact styling when a single 1/4-beat hit is dropped */
+.clip.compact {
+  padding: 4px 2px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+}
+
+.clip.compact .clip-title {
+  font-size: 0.62rem;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  letter-spacing: 0.5px;
+}
 
 .clip.selected {
-  border-color: #ffffff;
-  box-shadow: 0 0 0 2px rgba(255,255,255,0.3);
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 2px rgba(255,255,255,0.35);
 }
 
 .clip-title {
@@ -455,13 +473,13 @@ button:hover {
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 8px;
+  width: 5px;
   cursor: ew-resize;
   z-index: 4;
 }
 .trim-handle.left { left: 0; }
 .trim-handle.right { right: 0; }
-.trim-handle:hover { background: rgba(255,255,255,0.35); }
+.trim-handle:hover { background: rgba(255,255,255,0.45); }
 
 /* BOTTOM INSTRUMENT & VOCAL DOCK */
 .bottom-dock {
@@ -543,7 +561,7 @@ button:hover {
   padding-bottom: 6px;
   font-size: 0.72rem;
   font-weight: 700;
-  cursor: pointer;
+  cursor: grab;
 }
 
 .white-key.active {
@@ -567,7 +585,7 @@ button:hover {
   align-items: center;
   padding-bottom: 5px;
   font-size: 0.65rem;
-  cursor: pointer;
+  cursor: grab;
 }
 
 .black-key.active {
@@ -590,8 +608,12 @@ button:hover {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  cursor: pointer;
+  cursor: grab;
   transition: 0.08s;
+}
+
+.drum-pad:hover {
+  border-color: var(--accent);
 }
 
 .drum-pad strong { font-size: 0.9rem; }
@@ -620,7 +642,11 @@ button:hover {
   justify-content: center;
   align-items: center;
   font-weight: 700;
-  cursor: pointer;
+  cursor: grab;
+}
+
+.bass-key:hover {
+  border-color: var(--accent);
 }
 
 .bass-key.active {
